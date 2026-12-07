@@ -2,16 +2,18 @@ import { motion } from 'framer-motion'
 import { bestChoice, getStep, maxScore } from '../engine'
 import type { PlayState, Scenario } from '../types'
 import { rating } from './rating'
+import { formatTime } from './time'
 
 interface Props {
   scenario: Scenario
   play: PlayState
+  timeTaken: number // milliseconds from Begin to the last decision
   onReplay: () => void
   onBack: () => void
 }
 
 // Final score plus a list of every decision and the best answer for the ones they missed.
-export default function Results({ scenario, play, onReplay, onBack }: Props) {
+export default function Results({ scenario, play, timeTaken, onReplay, onBack }: Props) {
   const max = maxScore(scenario)
   const percent = Math.round((play.score / max) * 100)
 
@@ -31,6 +33,7 @@ export default function Results({ scenario, play, onReplay, onBack }: Props) {
         </p>
         <p className="ir-score-percent">{percent}%</p>
         <p>{rating(percent)}</p>
+        <p className="ir-time">Time: {formatTime(timeTaken)}</p>
       </motion.div>
 
       <h2>Your decisions</h2>

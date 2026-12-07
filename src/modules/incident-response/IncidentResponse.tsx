@@ -24,6 +24,9 @@ export default function IncidentResponse() {
   const [play, setPlay] = useState<PlayState | null>(null)
   const [pending, setPending] = useState<Pending | null>(null)
   const [showResults, setShowResults] = useState(false)
+  // Timer: when they clicked Begin, and when they made the last decision.
+  const [startedAt, setStartedAt] = useState(0)
+  const [finishedAt, setFinishedAt] = useState<number | null>(null)
 
   const openScenario = (next: Scenario) => {
     setScenario(next)
@@ -44,6 +47,8 @@ export default function IncidentResponse() {
     setPlay(startScenario(scenario))
     setPending(null)
     setShowResults(false)
+    setStartedAt(Date.now())
+    setFinishedAt(null)
   }
 
   const pick = (choice: Choice) => {
@@ -53,7 +58,10 @@ export default function IncidentResponse() {
     setPlay(next)
     setPending({ stepId, choice })
     // Save right away on the last choice so the score counts even if they leave before results.
-    if (isFinished(next)) saveScore('incident-response', next.score, maxScore(scenario))
+    if (isFinished(next)) {
+      saveScore('incident-response', next.score, maxScore(scenario))
+      setFinishedAt(Date.now())
+    }
   }
 
   const continueOn = () => {
@@ -67,7 +75,15 @@ export default function IncidentResponse() {
   } else if (!play) {
     screen = <Briefing scenario={scenario} onBegin={begin} onBack={backToList} />
   } else if (showResults) {
-    screen = <Results scenario={scenario} play={play} onReplay={begin} onBack={backToList} />
+    screen = (
+      <Results
+        scenario={scenario}
+        play={play}
+        timeTaken={(finishedAt ?? startedAt) - startedAt}
+        onReplay={begin}
+        onBack={backToList}
+      />
+    )
   } else {
     // Keep showing the step they just answered while the feedback is up.
     const step = pending ? getStep(scenario, pending.stepId) : getCurrentStep(scenario, play)!
@@ -79,6 +95,8 @@ export default function IncidentResponse() {
         score={play.score}
         picked={pending?.choice ?? null}
         isLast={isFinished(play)}
+        startedAt={startedAt}
+        finishedAt={finishedAt}
         onPick={pick}
         onContinue={continueOn}
         onQuit={backToList}

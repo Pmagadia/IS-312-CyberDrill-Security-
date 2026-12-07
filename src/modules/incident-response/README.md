@@ -7,7 +7,7 @@ Peterson's module. The player works through an incident one decision at a time a
 - `types.ts`: what a scenario, step and choice look like
 - `engine.ts`: the game rules (start, choose, scoring) and `validateScenario`, which checks scenario data for mistakes
 - `scenarios/`: one file per scenario, listed in `scenarios/index.ts`
-- `IncidentResponse.tsx` and `components/`: the screens
+- `IncidentResponse.tsx` and `components/`: the screens and the timer
 - `IncidentResponse.css`: styles (all classes start with `ir-`)
 
 ## Adding a scenario
@@ -20,7 +20,12 @@ Peterson's module. The player works through an incident one decision at a time a
 
 Content comes from the Security+ exam objectives in our own words. Use the made-up company (Harbor Point Supply), example.com-style domains, and IPs from the example ranges (192.0.2.x, 198.51.100.x, 203.0.113.x).
 
-## Still to do
+## Scenarios
 
-- Ransomware and data transfer scenarios
-- Timer
+- Warm-up: The Found USB Drive (3 decisions)
+- Phishing Account Takeover (7 decisions)
+- Ransomware Outbreak (8 decisions)
+
+## Timer
+
+The clock starts when the player clicks Begin and stops at their last decision, so time spent reading the last feedback does not count. It shows in the status bar and on the results screen. It does not change the score. `components/time.ts` formats the time and `components/Timer.tsx` shows it.
