@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { bestChoice } from '../engine'
 import type { Choice, Scenario, Step } from '../types'
+import Timer from './Timer'
 
 interface Props {
   scenario: Scenario
@@ -9,6 +10,8 @@ interface Props {
   score: number
   picked: Choice | null // null while they're still deciding
   isLast: boolean // true if the picked choice ended the scenario
+  startedAt: number
+  finishedAt: number | null
   onPick: (choice: Choice) => void
   onContinue: () => void
   onQuit: () => void
@@ -17,7 +20,19 @@ interface Props {
 const LETTERS = ['A', 'B', 'C', 'D', 'E']
 
 // One decision: the prompt, any evidence, the choices, then feedback once they pick.
-export default function StepView({ scenario, step, stepNumber, score, picked, isLast, onPick, onContinue, onQuit }: Props) {
+export default function StepView({
+  scenario,
+  step,
+  stepNumber,
+  score,
+  picked,
+  isLast,
+  startedAt,
+  finishedAt,
+  onPick,
+  onContinue,
+  onQuit,
+}: Props) {
   const best = bestChoice(step)
   const pickedBest = picked !== null && picked.points === best.points
 
@@ -27,6 +42,7 @@ export default function StepView({ scenario, step, stepNumber, score, picked, is
         <span className="ir-phase">{step.phase}</span>
         <span>Decision {stepNumber}</span>
         <span>Score: {score}</span>
+        <Timer startedAt={startedAt} stoppedAt={finishedAt} />
       </div>
 
       <p className="ir-eyebrow">{scenario.title}</p>

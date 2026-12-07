@@ -110,3 +110,7 @@
   .ir-prompt { font-size: 1.1rem; }
   .ir-score-number { font-size: 2rem; }
 }
+
+/* Timer */
+.ir-timer { font-variant-numeric: tabular-nums; }
+.ir-time { color: var(--muted); margin-top: 4px !important; font-variant-numeric: tabular-nums; }
